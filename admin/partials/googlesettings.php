@@ -54,15 +54,14 @@ include("tabmenu.php");
 		do_settings_sections('wp_fb-google_settings');
 		// output save settings button
 		//submit_button('Save Settings');
-
 	?>
 	<p class="submit">
 		<input name="submit" id="submit" class="button button-primary" value="Save Settings" type="submit">&nbsp;&nbsp;
 
 		<?php
-		if( ! empty( $options['google_location_set']['place_id'] ) && ! empty( $options['google_api_key'] )) {
+		if( ! empty( $options['google_location_txt'] ) && ! empty( $options['google_api_key'] )) {
 		?>
-		<button onclick='getgooglereviewsfunction("<?php echo esc_attr( $options['google_location_set']['place_id'] ); ?>")' id="wpfbr_getgooglereviews" type="button" class="btn_green">Retrieve Reviews</button><br/>
+		<button onclick='getgooglereviewsfunction("<?php echo esc_attr( $options['google_location_txt'] ); ?>")' id="wpfbr_getgooglereviews" type="button" class="btn_green">Retrieve Reviews</button><br/>
 		<?php _e('Google only allows a max 5 reviews to be downloaded. Use the "Auto Fetch Reviews" above to slowly build up your database.', 'wp-google-reviews'); ?>
 		<?php } else if( empty( $options['google_api_key'] )) { ?>
 		
