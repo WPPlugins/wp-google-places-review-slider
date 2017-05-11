@@ -345,7 +345,7 @@ class WP_Google_Reviews_Admin {
 		//register location search field
 		add_settings_field(
 			'google_location_txt', 
-			'Location',
+			'Location Search',
 			array($this,'wpfbr_location_cb'),
 			'wp_fb-google_settings',
 			'wpfbr_section_developers_google',
@@ -495,14 +495,15 @@ class WP_Google_Reviews_Admin {
 			foreach( $val as $labeli=>$valv ){
 		?>
 		<label>
-		<input class="regular-text" id="wpfbr_<?php echo esc_attr($labeli); ?>" type="text" readonly 
+		<input class="regular-text" id="wpfbr_<?php echo esc_attr($labeli); ?>" type="text"  
 				name="wpfbr_google_options[<?php echo esc_attr($label); ?>][<?php echo esc_attr($labeli); ?>]" 
 				placeholder="<?php _e('No Location set','wp_fb-settings');?>" value="<?php echo esc_attr($options[$label][$labeli]); ?>"> <?php echo ucfirst( $labeli ); ?></label><br/>
 		<?php
 		}}
 		?>
 		<p class="description">
-			<?php echo  esc_html__('Found Location.', 'wp_fb-settings'); ?>
+			<?php echo  esc_html__('If you can\'t find your location with the search box then manually input the values above. Look them up and copy them from this ', 'wp_fb-settings'); ?>
+			<a href="https://google-developers.appspot.com/maps/documentation/javascript/examples/full/places-placeid-finder"  target="_blank"><?php echo  esc_html__('page', 'wp_fb-settings'); ?></a>.
 		</p>
 		<?php
 	}

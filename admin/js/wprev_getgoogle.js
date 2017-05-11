@@ -2,7 +2,7 @@
 function getgooglereviewsfunction(pagename) {
 
 	//launch pop-up for progress messages
-	openpopup("Downloading Reviews", "Retrieving Google Business reviews from your <b>"+pagename+"</b> and saving them to your Wordpress database...</br></br>","");
+	openpopup("Downloading Reviews", "Retrieving Google Business reviews for Place ID: <b>"+pagename+"</b> and saving them to your Wordpress database...</br></br>","");
 
 		var data = {
 			action		: 'wpfbr_google_reviews',
@@ -111,9 +111,14 @@ function openpopup(title, body, body2){
 			var types = $('#google_location_type');
 
 			input.each(function (index, value) {
+				
+				//console.log(autocomplete);
 				var autocomplete = new google.maps.places.Autocomplete(input[index]);
+				//var autocomplete = new google.maps.places.SearchBox(input[index]);
 
+				
 				//Handle type select field
+				
 				$(types).on('change', function () {
 					//Set type
 					var type = $(this).val();
@@ -121,6 +126,7 @@ function openpopup(title, body, body2){
 					$(input[index]).val('');
 					$("#wpfbr_location, #wpfbr_place_id").val('');
 				});
+				
 				add_autocomplete_listener(autocomplete, input[index]);
 
 				//Tame the enter key to not save the widget while using the autocomplete input
@@ -141,7 +147,7 @@ function openpopup(title, body, body2){
 			google.maps.event.addListener(autocomplete, 'place_changed', function () {
 				var place = autocomplete.getPlace();
 				if (!place.place_id) {
-					alert('No place reference found for this location.');
+					//alert('No place reference found for this location.');
 					return false;
 				}
 				//set location and Place ID hidden input value

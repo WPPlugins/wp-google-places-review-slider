@@ -535,7 +535,7 @@ echo $dbmsg;
 	<a id="wpfbr_addnewtemplate_cancel" class="button button-secondary"><?php _e('Cancel', 'wp-google-reviews'); ?></a>
 	</form>
 </div>
-<div class=""><p>Do you like the plugin "WP Google Review Slider"? If so please take a moment to leave us a review <a href="https://wordpress.org/plugins/wp-google-reviews/" target="blank">here!</a> If it's missing something then please contact us <a href="http://ljapps.com/contact/" target="blank">here</a>. Thanks!</p></div>
+<div class=""><p>Do you like this plugin? If so please take a moment to leave us a review <a href="https://wordpress.org/plugins/wp-google-reviews/" target="blank">here!</a> If it's missing something then please contact us <a href="http://ljapps.com/contact/" target="blank">here</a>. Thanks!</p></div>
 
 	<div id="popup_review_list" class="popup-wrapper wpfbr_hide">
 	  <div class="popup-content">
