@@ -465,6 +465,10 @@ class WP_Google_Reviews_Admin {
 		<p class="description">
 			<?php echo  esc_html__('Search for your Location. Try &#34;City name, business name&#34; if you have problems searching for your business.', 'wp_fb-settings'); ?>
 		</p>
+		<p class="description">
+			<?php echo  esc_html__('If you can\'t find your location with the search box then manually input the values below. Look them up and copy them from this ', 'wp_fb-settings'); ?>
+			<a href="https://google-developers.appspot.com/maps/documentation/javascript/examples/full/places-placeid-finder"  target="_blank"><?php echo  esc_html__('page', 'wp_fb-settings'); ?></a>.
+		</p>
 		<div id="wpfbr_result"></div>
 		<?php
 	}
@@ -501,10 +505,6 @@ class WP_Google_Reviews_Admin {
 		<?php
 		}}
 		?>
-		<p class="description">
-			<?php echo  esc_html__('If you can\'t find your location with the search box then manually input the values above. Look them up and copy them from this ', 'wp_fb-settings'); ?>
-			<a href="https://google-developers.appspot.com/maps/documentation/javascript/examples/full/places-placeid-finder"  target="_blank"><?php echo  esc_html__('page', 'wp_fb-settings'); ?></a>.
-		</p>
 		<?php
 	}
 	public function wpfbr_location_minrating_cb($args)
