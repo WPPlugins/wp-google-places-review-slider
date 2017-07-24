@@ -3,7 +3,7 @@
  * Description:   Adds a widget that displays the reviews template
  */
 
-class wprev_Widget extends WP_Widget {
+class wprev_Widget_google extends WP_Widget {
 
   // Set up the widget name and description.
   public function __construct() {
@@ -84,9 +84,9 @@ class wprev_Widget extends WP_Widget {
 }
 
 // Register the widget.
-function wprev_register_widget() { 
-  register_widget( 'wprev_Widget' );
+function wprev_register_widget_google() { 
+  register_widget( 'wprev_Widget_google' );
 }
-add_action( 'widgets_init', 'wprev_register_widget' );
+add_action( 'widgets_init', 'wprev_register_widget_google' );
 
 ?>

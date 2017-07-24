@@ -1,8 +1,8 @@
 <?php # -*- coding: utf-8 -*-
 
-add_action( 'init', array ( 'WPrev_Plugin_Action', 'init' ) );
+add_action( 'init', array ( 'WPrev_Plugin_Action_Google', 'init' ) );
 
-class WPrev_Plugin_Action
+class WPrev_Plugin_Action_Google
 {
     /**
      * Creates a new instance.

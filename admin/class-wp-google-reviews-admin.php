@@ -76,13 +76,13 @@ class WP_Google_Reviews_Admin {
 		 */
 		//only load for this plugin
 		if(isset($_GET['page'])){
-			if( strpos( $_GET['page'], "wp_fb-" ) !== false ){
+			if( strpos( $_GET['page'], "wp_google-" ) !== false ){
 				wp_enqueue_style( $this->_token, plugin_dir_url( __FILE__ ) . 'css/wprev_admin.css', array(), $this->version, 'all' );
 				wp_enqueue_style( $this->_token."_wprev_w3", plugin_dir_url( __FILE__ ) . 'css/wprev_w3.css', array(), $this->version, 'all' );
 			}
 			
 			//load template styles for wp_pro-templates_posts page
-			if($_GET['page']=="wp_fb-templates_posts"){
+			if($_GET['page']=="wp_google-templates_posts"){
 				//enque template styles for preview
 				wp_enqueue_style( $this->_token."_style1", plugin_dir_url(dirname(__FILE__)) . 'public/css/wprev-public_template1.css', array(), $this->version, 'all' );
 
@@ -113,7 +113,7 @@ class WP_Google_Reviews_Admin {
 
 		//scripts for all pages in this plugin
 		if(isset($_GET['page'])){
-			if( strpos( $_GET['page'], "wp_fb-" ) !== false ){
+			if( strpos( $_GET['page'], "wp_google-" ) !== false ){
 				//pop-up script
 				wp_register_script( 'simple-popup-js',  plugin_dir_url( __FILE__ ) . 'js/wprev_simple-popup.min.js' , '', $this->version, false );
 				wp_enqueue_script( 'simple-popup-js' );
@@ -122,7 +122,7 @@ class WP_Google_Reviews_Admin {
 
 		//scripts for get google reviews page
 		if(isset($_GET['page'])){
-			if($_GET['page']=="wp_fb-googlesettings" ){
+			if($_GET['page']=="wp_google-googlesettings" ){
 				$options = get_option('wpfbr_google_options');
 
 				if( ! empty( $options['google_api_key'] ) )
@@ -170,13 +170,13 @@ class WP_Google_Reviews_Admin {
 		
 		//scripts for review list page
 		if(isset($_GET['page'])){
-			if($_GET['page']=="wp_fb-reviews"){
+			if($_GET['page']=="wp_google-reviews"){
 				//admin js
 				wp_enqueue_script('review_list_page-js', plugin_dir_url( __FILE__ ) . 'js/review_list_page.js', array( 'jquery' ), $this->version, false );
 			}
 			
 			//scripts for templates posts page
-			if($_GET['page']=="wp_fb-templates_posts"){
+			if($_GET['page']=="wp_google-templates_posts"){
 				//admin js
 				wp_enqueue_script('templates_posts_page-js', plugin_dir_url( __FILE__ ) . 'js/templates_posts_page.js', array( 'jquery' ), $this->version, false );
 				wp_localize_script('templates_posts_page-js', 'adminjs_script_vars', 
@@ -204,7 +204,7 @@ class WP_Google_Reviews_Admin {
 		$page_title = 'WP Google Reviews: Get Google Reviews';
 		$menu_title = 'WP Google Reviews';
 		$capability = 'manage_options';
-		$menu_slug = 'wp_fb-googlesettings';
+		$menu_slug = 'wp_google-googlesettings';
 		
 		add_menu_page($page_title, $menu_title, $capability, $menu_slug, array($this,'wp_fb_googlesettings'),'dashicons-star-half');
 		
@@ -216,19 +216,19 @@ class WP_Google_Reviews_Admin {
 		// Now add the submenu page for the actual reviews list
 		$submenu_page_title = 'WP FB Reviews: Reviews List';
 		$submenu_title = 'Reviews List';
-		$submenu_slug = 'wp_fb-reviews';
+		$submenu_slug = 'wp_google-reviews';
 		add_submenu_page($menu_slug, $submenu_page_title, $submenu_title, $capability, $submenu_slug, array($this,'wp_fb_reviews'));
 		
 		// Now add the submenu page for the reviews templates
 		$submenu_page_title = 'WP FB Reviews: Templates';
 		$submenu_title = 'Templates';
-		$submenu_slug = 'wp_fb-templates_posts';
+		$submenu_slug = 'wp_google-templates_posts';
 		add_submenu_page($menu_slug, $submenu_page_title, $submenu_title, $capability, $submenu_slug, array($this,'wp_fb_templates_posts'));
 		
 		// Now add the submenu page for the reviews templates
 		$submenu_page_title = 'WP FB Reviews: Upgrade';
 		$submenu_title = 'Get Pro';
-		$submenu_slug = 'wp_fb-get_pro';
+		$submenu_slug = 'wp_google-get_pro';
 		add_submenu_page($menu_slug, $submenu_page_title, $submenu_title, $capability, $submenu_slug, array($this,'wp_fb_getpro'));
 	}
 	

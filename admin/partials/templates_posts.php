@@ -221,7 +221,7 @@
 	$reviews_table_name = $wpdb->prefix . 'wpfb_reviews';
 	$reviewtotalcount = $wpdb->get_var( 'SELECT COUNT(*) FROM '.$reviews_table_name );
 	if($reviewtotalcount<1){
-		$dbmsg = $dbmsg . '<div id="setting-error-wpfbr_message" class="updated settings-error notice is-dismissible">'.__('<p><strong>No reviews found. Please visit the <a href="?page=wp_fb-settings">Get FB Reviews</a> page to retrieve reviews from Facebook, or manually add one on the <a href="?page=wp_fb-reviews">Review List</a> page. </strong></p><button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button>', 'wp-google-reviews').'</div>';
+		$dbmsg = $dbmsg . '<div id="setting-error-wpfbr_message" class="updated settings-error notice is-dismissible">'.__('<p><strong>No reviews found. Please visit the <a href="?page=wp_fb-settings">Get FB Reviews</a> page to retrieve reviews from Facebook, or manually add one on the <a href="?page=wp_google-reviews">Review List</a> page. </strong></p><button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button>', 'wp-google-reviews').'</div>';
 	}
 	
 	//add thickbox
@@ -292,7 +292,7 @@ echo $dbmsg;
 
 
 <div class="wpfbr_margin10" id="wpfbr_new_template">
-<form name="newtemplateform" id="newtemplateform" action="?page=wp_fb-templates_posts" method="post" onsubmit="return validateForm()">
+<form name="newtemplateform" id="newtemplateform" action="?page=wp_google-templates_posts" method="post" onsubmit="return validateForm()">
 	<table class="wpfbr_margin10 form-table ">
 		<tbody>
 			<tr class="wpfbr_row">
@@ -421,7 +421,7 @@ echo $dbmsg;
 						  </div>
 					</div>
 					<p class="description">
-					<?php _e('More styles available in <a href="?page=wp_fb-get_pro">Pro Version</a> of plugin!', 'wp-google-reviews'); ?></p>
+					<?php _e('More styles available in <a href="?page=wp_google-get_pro">Pro Version</a> of plugin!', 'wp-google-reviews'); ?></p>
 				</td>
 			</tr>
 			<tr class="wpfbr_row">
@@ -519,7 +519,7 @@ echo $dbmsg;
 
 			<tr>
 				<td class="notice updated " colspan="2" style="border-left: 4px solid #d6d6d6;">
-					<p><strong><?php _e('Upgrade to the Pro Version of this plugin to access more super cool settings! <a href="#TB_inline?tempnum=1&inlineId=mythickboxid&height=650&width=1030" class="thickbox">(Screenshot)</a> Get the Pro Version <a href="?page=wp_fb-get_pro">here</a>!', 'wp-google-reviews'); ?></strong></p>
+					<p><strong><?php _e('Upgrade to the Pro Version of this plugin to access more super cool settings! <a href="#TB_inline?tempnum=1&inlineId=mythickboxid&height=650&width=1030" class="thickbox">(Screenshot)</a> Get the Pro Version <a href="?page=wp_google-get_pro">here</a>!', 'wp-google-reviews'); ?></strong></p>
 				</td>
 			</tr>
 

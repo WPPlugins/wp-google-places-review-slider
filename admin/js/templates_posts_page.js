@@ -244,7 +244,7 @@
 		  jQuery("#wpfbr_new_template").hide("slow");
 		  //reload page without taction and tid
 		  setTimeout(function(){ 
-			window.location.href = "?page=wp_fb-templates_posts"; 
+			window.location.href = "?page=wp_google-templates_posts"; 
 		  }, 500);
 		  
 		});	
