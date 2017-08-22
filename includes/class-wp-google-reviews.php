@@ -69,7 +69,7 @@ class WP_Google_Reviews {
 	public function __construct() {
 
 		$this->_token = 'wp-google-reviews';
-		$this->version = '1.8';
+		$this->version = '1.9';
 		//using this for development
 		//$this->version = time();
 
