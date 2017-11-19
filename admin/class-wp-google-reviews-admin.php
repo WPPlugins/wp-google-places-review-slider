@@ -188,7 +188,7 @@ class WP_Google_Reviews_Admin {
 				//add color picker here
 				wp_enqueue_style( 'wp-color-picker' );
 				//enque alpha color add-on wprevpro-wp-color-picker-alpha.js
-				wp_enqueue_script( 'wp-color-picker-alpha', plugin_dir_url( __FILE__ ) . 'js/wprevpro-wp-color-picker-alpha.js', array( 'wp-color-picker' ), '1.2.2', false );
+				wp_enqueue_script( 'wp-color-picker-alpha', plugin_dir_url( __FILE__ ) . 'js/wprevpro-wp-color-picker-alpha.js', array( 'wp-color-picker' ), '2.1.2', false );
 			}
 		}
 		
