@@ -158,21 +158,36 @@
 		
 		}	//end loop chunks
 		//if making slide show then end it
-		if($makingslideshow){
+				if($makingslideshow){
 				echo '</ul></div>';
-				echo "<script type='text/javascript' defer>
-						jQuery(document).ready(function($) {
-							$('.wprev-slider-widget').wprs_unslider(
-								{
-								autoplay:false,
-								speed: '750',
-								animation: 'horizontal',
-								arrows: false,
-								animateHeight: true,
-								activeClass: 'wprs_unslider-active',
-								}
-							);
-							$('.wprs_unslider-nav').show();
+				echo "<script type='text/javascript'>
+						function wprs_defer(method) {
+							if (window.jQuery) {
+								method();
+							} else {
+								setTimeout(function() { wprs_defer(method) }, 50);
+							}
+						}
+						wprs_defer(function () {
+							jQuery(document).ready(function($) {
+								var slider_widget = $('.wprev-slider-widget').wprs_unslider(
+									{
+									autoplay:false,
+									speed: '750',
+									animation: 'horizontal',
+									arrows: false,
+									animateHeight: true,
+									activeClass: 'wprs_unslider-active',
+									}
+								);
+								
+								setTimeout(function(){ 
+									//height of active slide
+								var firstheight = $('.wprs_unslider-active').height();
+								$('.wprev-slider-widget').css( 'height', firstheight );
+								}, 500);
+
+							});
 						});
 						</script>";
 		}
