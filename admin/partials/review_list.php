@@ -169,7 +169,7 @@ _e('Search reviews, hide certain reviews, manually add reviews, save a CSV file 
 			}
 		} else {
 				$html .= '<tr>
-						<th colspan="9" scope="col" class="manage-column">'.__('No reviews found. Please visit the <a href="?page=wp_fb-settings">Get FB Reviews</a> page to retrieve reviews from Facebook, or manually add one.', 'wp-google-reviews').'</th>
+						<th colspan="9" scope="col" class="manage-column">'.__('No reviews found. Please visit the <a href="?page=wp_google-googlesettings">Get Google Reviews</a> page to retrieve reviews from Google.', 'wp-google-reviews').'</th>
 					</tr>';
 		}					
 				

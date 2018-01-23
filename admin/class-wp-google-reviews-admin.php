@@ -254,57 +254,7 @@ class WP_Google_Reviews_Admin {
 	 */
 	public function wpfbr_settings_init()
 	{
-		//--======================= FACEBOOK =======================--//
-		// register a new setting for "wp_fb-settings" page
-		/*
-		register_setting('wp_fb-settings', 'wpfbr_options');
-	 
-		// register a new section in the "wp_fb-settings" page
-		add_settings_section(
-			'wpfbr_section_developers',
-			'',
-			array($this,'wpfbr_section_developers_cb'),
-			'wp_fb-settings'
-		);
-	 
-		//register fb app id input field
-		add_settings_field(
-			'fb_app_ID', // as of WP 4.6 this value is used only internally
-			'Facebook App ID',
-			array($this,'wpfbr_field_fb_app_id_cb'),
-			'wp_fb-settings',
-			'wpfbr_section_developers',
-			array(
-				'label_for'         => 'fb_app_ID',
-				'class'             => 'wpfbr_row',
-				'wpfbr_custom_data' => 'custom',
-			)
-		);
-		//register get access token btn field
-		add_settings_field(
-			'fb_user_token_btn', // as of WP 4.6 this value is used only internally
-			'Get Access Token',
-			array($this,'wpfbr_gettoken_cb'),
-			'wp_fb-settings',
-			'wpfbr_section_developers',
-			array(
-				'label_for'         => 'fb_user_token_btn',
-				'class'             => 'wpfbr_row'
-			)
-		);
-		//register fb Access Token input field
-		add_settings_field(
-			'fb_user_token_field_display', // as of WP 4.6 this value is used only internally
-			'FB Access Token',
-			array($this,'wpfbr_field_fb_access_cb'),
-			'wp_fb-settings',
-			'wpfbr_section_developers',
-			array(
-				'label_for'         => 'fb_user_token_field_display',
-				'class'             => 'wpfbr_row hide'
-			)
-		);
-		*/
+
 		//--======================= GOOGLE =======================--//
 
 		// register a new setting for "wp_fb-google_settings" page
@@ -355,6 +305,7 @@ class WP_Google_Reviews_Admin {
 			)
 		);
 		//register location field after autocomplete
+		
 		add_settings_field(
 			'google_location_set', 
 			'Location',
@@ -362,10 +313,12 @@ class WP_Google_Reviews_Admin {
 			'wp_fb-google_settings',
 			'wpfbr_section_developers_google',
 			array(
-				'label_for'         => array( 'google_location_set' => array( 'location'=>'', 'place_id'=>'' ) ),//'reference_id'=>'', 
-				'class'             => 'wpfbr_row wpfbr_hide2'
+				'label_for'         => 'google_location_set', 
+				'class'             => 'wpfbr_row wpfbr_hide2',
+				'tarray'			=> array( 'google_location_set' => array( 'location'=>'', 'place_id'=>'' ) ),
 			)
 		);
+		
 		//fetch google reviews with a minimum of X rating
 		add_settings_field(
 			'google_location_minrating', 
@@ -467,7 +420,7 @@ class WP_Google_Reviews_Admin {
 		</p>
 		<p class="description">
 			<?php echo  esc_html__('If you can\'t find your location with the search box then manually input the values below. Look them up and copy them from this ', 'wp_fb-settings'); ?>
-			<a href="https://google-developers.appspot.com/maps/documentation/javascript/examples/full/places-placeid-finder"  target="_blank"><?php echo  esc_html__('page', 'wp_fb-settings'); ?></a>.
+			<a href="https://developers.google.com/my-business/content/faq#associate_locations_using_placeid_1"  target="_blank"><?php echo  esc_html__('page', 'wp_fb-settings'); ?></a>.
 		</p>
 		<div id="wpfbr_result"></div>
 		<?php
@@ -493,10 +446,18 @@ class WP_Google_Reviews_Admin {
 
 	public function wpfbr_location_set_cb( $args )
 	{
+		
 		$options = get_option('wpfbr_google_options');
 
-		foreach( $args['label_for'] as $label=>$val ){
+		//foreach( $args['label_for'] as $label=>$val ){
+		//	foreach( $val as $labeli=>$valv ){
+				
+		foreach( $args['tarray'] as $label=>$val ){
 			foreach( $val as $labeli=>$valv ){
+			if(!isset($options[$label][$labeli])){
+				$options[$label][$labeli]="";
+			}	
+				
 		?>
 		<label>
 		<input class="regular-text" id="wpfbr_<?php echo esc_attr($labeli); ?>" type="text"  
@@ -506,6 +467,7 @@ class WP_Google_Reviews_Admin {
 		}}
 		?>
 		<?php
+		
 	}
 	public function wpfbr_location_minrating_cb($args)
 	{
@@ -525,6 +487,10 @@ class WP_Google_Reviews_Admin {
 	public function wpfbr_location_review_cron_cb($args)
 	{
 		$options = get_option('wpfbr_google_options');
+		$temparg = esc_attr($args['label_for']);
+		if(!isset($options[$temparg])){
+			$options[$temparg]='';
+		}
 		?>
 		<input type="checkbox" id="<?php echo  esc_attr($args['label_for']); ?>" name="wpfbr_google_options[<?php echo esc_attr($args['label_for']); ?>]" value="1" <?php checked( $options[$args['label_for']], "1" ); ?>/>
 		<p class="description">
@@ -618,7 +584,7 @@ class WP_Google_Reviews_Admin {
 					'rating' 			=> $item['rating'],
 					'review_text' 		=> $item['text'],
 					'hide' 			=> '',
-					'review_length' 		=> str_word_count($item['text']),
+					'review_length' 		=> substr_count($item['text'], ' '),
 					'type' 			=> 'Google',
 					'userpic'			=> $item['profile_photo_url']
 				);
