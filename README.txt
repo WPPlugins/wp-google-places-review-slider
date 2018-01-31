@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Google, reviews, slider, testimonials, Google Places reviews
 Requires at least: 3.0.1
 Tested up to: 4.9
-Stable tag: 2.7
+Stable tag: 2.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ Feature List:
 
 * Customer support via email and a forum.
 * More Review Template styles!
-* Download your Yelp and Facebook reviews as well. Even add reviews manually.
+* Download your Yelp, TripAdvisor, and Facebook reviews as well. Even add reviews manually.
 * Hide certain reviews from displaying. Sometimes even 5 star reviews should be hidden.
 * Trim long reviews and add a read more link.
 * Add the google icon and link to your Google Places page.
@@ -42,7 +42,7 @@ Feature List:
 * Advanced slider controls like: Autoplay, slide animation direction, hide navigation arrows and dots, adjust slider height for each slide.
 * Change the minimum rating of the reviews to display. Allows you to hide low rating reviews.
 * Hide short or long reviews based on word count.
-* Only display reviews of a certain type (Facebook, Yelp, Google, Manually input).
+* Only display reviews of a certain type (Facebook, Yelp, Google, Manually input, or TripAdvisor).
 * Pick and choose only certain reviews to display in a template.
 * Display a summary of your review ratings in a Google Search Result. You can automatically create the correct review snippet markup!
 * Access to all new features we add in the future!
