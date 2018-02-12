@@ -31,7 +31,9 @@ include("tabmenu.php");
     margin-left: 30px;
 ">
 	<li>Customer support via email and a forum.</li>
+	<li>Get email notifications when new low reviews are found.</li>
 	<li>Download your Yelp, Facebook, TripAdvisor, and Google reviews as well!</li>
+	<li>Get an email when low reviews are downloaded.</li>
 	<li>Hide certain reviews from displaying.</li>
 	<li>Manually add reviews to your database.</li>
 	<li>Download all your reviews in CSV format to your computer.</li>
