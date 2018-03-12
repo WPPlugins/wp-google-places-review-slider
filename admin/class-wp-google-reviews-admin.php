@@ -82,7 +82,7 @@ class WP_Google_Reviews_Admin {
 			}
 			
 			//load template styles for wp_pro-templates_posts page
-			if($_GET['page']=="wp_google-templates_posts"){
+			if($_GET['page']=="wp_google-templates_posts" || $_GET['page']=="wp_google-get_pro"){
 				//enque template styles for preview
 				wp_enqueue_style( $this->_token."_style1", plugin_dir_url(dirname(__FILE__)) . 'public/css/wprev-public_template1.css', array(), $this->version, 'all' );
 
