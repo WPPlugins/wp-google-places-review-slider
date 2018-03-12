@@ -69,7 +69,7 @@ class WP_Google_Reviews {
 	public function __construct() {
 
 		$this->_token = 'wp-google-reviews';
-		$this->version = '2.2';
+		$this->version = '2.3';
 		//using this for development
 		//$this->version = time();
 
@@ -78,8 +78,6 @@ class WP_Google_Reviews {
 		
 		if (is_admin()) {
 			$this->define_admin_hooks();
-			//update times ran and display message if times ran equals 10 to 12.
-			$this->_times_ran_message();
 			
 		}
 		$this->define_public_hooks();
@@ -88,29 +86,7 @@ class WP_Google_Reviews {
 		
 
 	}
-	/**
-	 * Update times ran.
-	 * @access  public
-	 * @since   1.0.0
-	 * @return  void
-	 */
-	private function _times_ran_message () {
-		
-		$numtimesran = get_option( $this->_token . '_times_ran' );
-		if($numtimesran>0){
-			$numtimesran++;
-		} else {
-			$numtimesran = 1;
-		}
-		update_option( $this->_token . '_times_ran', $numtimesran );
-		
-		if($numtimesran>20 && $numtimesran<25){
-			//display message asking for review
-			$mess = '<div class="notice notice-info is-dismissible"><p>Do you like the plugin "WP Google Review Slider"? If so please take a moment to leave us a review <a href="https://wordpress.org/plugins/wp-google-reviews/" target="blank">here!</a></p></div>';
-			echo $mess;
-		}
 
-	}
 	
 	/**
 	 * Log the plugin version number.
