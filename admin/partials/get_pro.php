@@ -41,7 +41,7 @@ include("tabmenu.php");
 	<li>Advanced slider controls like: Autoplay, slide animation direction, hide navigation arrows and dots, adjust slider height for each slide.</li>
 	<li>Change the minimum rating of the reviews to display. Allows you to hide low rating reviews.</li>
 	<li>Use a minimum and maximum word count so you can hide short or long reviews.</li>
-	<li>Only display reviews of a certain type (Facebook, Yelp, TripAdvisor, manually input).</li>
+	<li>Only display reviews of a certain type (Facebook, Yelp, TripAdvisor, Google, manually input).</li>
 	<li>Specify which Page to display reviews from per a template.</li>
 	<li>Individually choose which reviews you want to display per a template.</li>
 	<li>Add a Read More link to long reviews!</li>

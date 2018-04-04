@@ -36,7 +36,7 @@
 include("tabmenu.php");
 ?>	
 	
-	<p><?php _e('The first thing you need to do is create a Google application that this plugin will communicate with to read your Google Places reviews. Don\'t worry it isn\'t hard. First, check out the instructions using the link below. Next, once you have your Google API Key paste it in the box below and click the "Save Settings" button. (Pro version allows you to retrieve reviews of up to 4 places.)', 'wp-google-reviews'); ?> </p>
+	<p><?php _e('The first thing you need to do is create a Google application that this plugin will communicate with to read your Google Places reviews. Don\'t worry it isn\'t hard. First, check out the instructions using the link below. Next, once you have your Google API Key paste it in the box below and click the "Save Settings" button. (Pro version allows you to retrieve reviews of up to 15 places.)', 'wp-google-reviews'); ?> </p>
 	<div id="createbtns">
 		<button id="fb_create_google_app" type="button" class="button button-secondary"><?php _e('Create Google App Here', 'wp-google-reviews'); ?></button>&nbsp;&nbsp;
 		<a href="http://ljapps.com/google-places-api-key/" target="_blank" id="fb_create_google_app_help" type="button" class=""><?php _e('Instructions', 'wp-google-reviews'); ?></a>
