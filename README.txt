@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Google, reviews, slider, testimonials, Google Places reviews
 Requires at least: 3.0.1
 Tested up to: 4.9
-Stable tag: 3.1
+Stable tag: 3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,8 @@ Feature List:
 * Sort them by date or show them randomly.
 * Use custom CSS if you like.
 * Hide Google reviews that do not include text.
+
+This plugin uses the Google Places API to get your reviews. The API only returns the 5 most helpful reviews. When Google changes the 5 most helpful the plugin will automatically add the new one to your database. Thus slowly building up a database of reviews. The Pro version allows you to manually add other Google reviews.
 
 
 
@@ -71,6 +73,9 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+
+= 3.2 =
+* Small text change.
 
 = 3.1 =
 * Small bug fix.

@@ -494,7 +494,7 @@ class WP_Google_Reviews_Admin {
 		?>
 		<input type="checkbox" id="<?php echo  esc_attr($args['label_for']); ?>" name="wpfbr_google_options[<?php echo esc_attr($args['label_for']); ?>]" value="1" <?php checked( $options[$args['label_for']], "1" ); ?>/>
 		<p class="description">
-		<?php echo  esc_html__('Run a wp-cron to import 5 reviews everyday. Google limits the amount of reviews you can download to 5, this option allows you to get new reviews as they are added.', 'wp_fb-settings'); ?>
+		<?php echo  esc_html__('Run a wp-cron to import your 5 most helpful reviews everyday. Google limits the amount of reviews you can download using their Google Places API to the 5 most helpful, this option allows you to get new reviews as they are added. The Pro version allows you to manually add reviews.', 'wp_fb-settings'); ?>
 		</p>
 		<?php
 	}
