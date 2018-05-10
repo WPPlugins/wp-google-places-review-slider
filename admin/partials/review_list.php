@@ -142,10 +142,11 @@ _e('Search reviews, hide certain reviews, manually add reviews, save a CSV file 
 				}
 				$hideicon ='';
 				//user image
-				if( $reviewsrow->type == 'Facebook' )
-					$userpic = '<img style="-webkit-user-select: none" src="http://graph.facebook.com/'.$reviewsrow->reviewer_id.'/picture?type=square"/>';
-				else
-					$userpic = '<img style="-webkit-user-select: none" src="'.$reviewsrow->userpic.'"/>';
+				if($reviewsrow->userpic!=""){
+					$userpic = '<img style="-webkit-user-select: none" src="'.$reviewsrow->userpic.'">';
+				} else {
+				$userpic = '<img style="-webkit-user-select: none" src="https://graph.facebook.com/v2.2/'.$reviewsrow->reviewer_id.'/picture?type=square">';
+				}
 				//user profile link
 				$profilelink = '';
 				if($reviewsrow->type=="Facebook"){

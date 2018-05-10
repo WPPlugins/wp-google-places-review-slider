@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Google, reviews, slider, testimonials, Google Places reviews
 Requires at least: 3.0.1
 Tested up to: 4.9
-Stable tag: 3.2
+Stable tag: 3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,8 @@ This plugin uses the Google Places API to get your reviews. The API only returns
 [Upgrade to Pro for More Features:](https://ljapps.com/wp-review-slider-pro/)
 
 * Customer support via email and a forum.
+* Create a really cool summary badge of your reviews!
+* Front end submission form (coming soon).
 * Get email notifications when new low reviews are found.
 * More Review Template styles!
 * Download your Yelp, TripAdvisor, and Facebook reviews as well. Even add reviews manually.
@@ -73,6 +75,8 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+= 3.3 =
+* Small bug fix.
 
 = 3.2 =
 * Small text change.

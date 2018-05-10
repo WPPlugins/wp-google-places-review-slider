@@ -30,7 +30,11 @@ for ($x = 0; $x < count($rowarray); $x++) {
 	foreach ( $rowarray[$x] as $review ) 
 	{
 		if($review->type=="Facebook"){
-			$userpic = 'https://graph.facebook.com/'.$review->reviewer_id.'/picture?width=60&height=60';
+			if($review->userpic!=""){
+				$userpic = $review->userpic;
+			} else {
+				$userpic = 'https://graph.facebook.com/v2.2/'.$review->reviewer_id.'/picture?width=60&height=60';
+			}
 		} else {
 			$userpic = $review->userpic;
 		}
