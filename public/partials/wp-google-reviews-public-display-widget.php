@@ -17,7 +17,10 @@
 	
  //use the template id to find template in db, echo error if we can't find it or just don't display anything
  	//Get the form--------------------------
-	$currentform = $wpdb->get_results("SELECT * FROM $table_name WHERE id = ".$a['tid']);
+	$tid = htmlentities($a['tid']);
+	$tid = intval($tid);
+	$currentform = $wpdb->get_results("SELECT * FROM $table_name WHERE id = ".$tid);
+
 	//print_r($currentform);
 	//echo count($currentform);
 	//check to make sure template found
@@ -54,9 +57,29 @@
 			$tablelimit = $tablelimit*$currentform[0]->numslides;
 		}
 		
+				//min_rating filter----
+		if($currentform[0]->min_rating>0){
+			$min_rating = intval($currentform[0]->min_rating);
+			//grab positive recommendations as well
+			if($min_rating==1){
+				$min_rating=0;
+			}
+			if($min_rating<3){
+				//show positive and negative
+				$ratingquery = " AND rating >= '".$min_rating."' ";
+			} else {
+				//only show positive
+				$ratingquery = " AND (rating >= '".$min_rating."' OR recommendation_type = 'positive' ) ";
+			}
+			
+		} else {
+			$min_rating ="";
+			$ratingquery ="";
+		}
+		
 			$totalreviews = $wpdb->get_results(
 				$wpdb->prepare("SELECT * FROM ".$table_name."
-				WHERE id>%d AND review_length >= %d AND type = %s
+				WHERE id>%d AND review_length >= %d AND type = %s".$ratingquery."
 				ORDER BY ".$sorttable." ".$sortdir." 
 				LIMIT ".$tablelimit." ", "0","$rlength","$rtype")
 			);
@@ -86,6 +109,7 @@
 		}
 		
 		foreach ( $totalreviewschunked as $reviewschunked ){
+			$rowarray = array(); // Start each slide with empty rows.
 			//echo "loop1";
 			$totalreviewstemp = $reviewschunked;
 			
@@ -108,42 +132,16 @@
 				$rowarray[0]=$totalreviewstemp;
 			}
 			
-			//add styles from template misc here
+			//add styles from template misc here (all color/number values sanitized for CSS context)
 			$template_misc_array = json_decode($currentform[0]->template_misc, true);
 			if(is_array($template_misc_array)){
-				$misc_style ="";
-				//hide stars and/or date
-				if($template_misc_array['showstars']=="no"){
-					$misc_style = $misc_style . '.wprevpro_star_imgs_T'.$currentform[0]->style.'_widget {display: none;}';
-				}
-				if($template_misc_array['showdate']=="no"){
-					$misc_style = $misc_style . '.wprev_showdate_T'.$currentform[0]->style.'_widget {display: none;}';
-				}
-				
-				$misc_style = $misc_style . '.wprev_preview_bradius_T'.$currentform[0]->style.'_widget {border-radius: '.$template_misc_array['bradius'].'px;}';
-				$misc_style = $misc_style . '.wprev_preview_bg1_T'.$currentform[0]->style.'_widget {background:'.$template_misc_array['bgcolor1'].';}';
-				$misc_style = $misc_style . '.wprev_preview_bg2_T'.$currentform[0]->style.'_widget {background:'.$template_misc_array['bgcolor2'].';}';
-				$misc_style = $misc_style . '.wprev_preview_tcolor1_T'.$currentform[0]->style.'_widget {color:'.$template_misc_array['tcolor1'].';}';
-				$misc_style = $misc_style . '.wprev_preview_tcolor2_T'.$currentform[0]->style.'_widget {color:'.$template_misc_array['tcolor2'].';}';
-				//style specific mods
-				if($currentform[0]->style=="1"){
-					$misc_style = $misc_style . '.wprev_preview_bg1_T'.$currentform[0]->style.'_widget::after{ border-top: 30px solid '.$template_misc_array['bgcolor1'].'; }';
-				}
-				if($currentform[0]->style=="2"){
-					$misc_style = $misc_style . '.wprev_preview_bg1_T'.$currentform[0]->style.'_widget {border-bottom:3px solid '.$template_misc_array['bgcolor2'].'}';
-				}
-				if($currentform[0]->style=="3"){
-					$misc_style = $misc_style . '.wprev_preview_tcolor3_T'.$currentform[0]->style.'_widget {text-shadow:'.$template_misc_array['tcolor3'].' 1px 1px 0px;}';
-				}
-				if($currentform[0]->style=="4"){
-					$misc_style = $misc_style . '.wprev_preview_tcolor3_T'.$currentform[0]->style.'_widget {color:'.$template_misc_array['tcolor3'].';}';
-				}
-				
+				$misc_style = WP_Google_Reviews_Sanitize::build_template_misc_style( $currentform[0]->id, $currentform[0]->style, $template_misc_array, '_widget', false );
+
 				echo "<style>".$misc_style."</style>";
 			}
 
 			//print out user style added
-			echo "<style>".$currentform[0]->template_css."</style>";
+			echo "<style>".esc_html($currentform[0]->template_css)."</style>";
 			 
 			//if making slide show
 			if($makingslideshow){
@@ -154,6 +152,9 @@
 				if($currentform[0]->style=="1"){
 				$iswidget=true;
 					include(plugin_dir_path( __FILE__ ) . '/template_style_1.php');
+				} else if($currentform[0]->style=="6"){
+				$iswidget=true;
+					include(plugin_dir_path( __FILE__ ) . '/template_style_6.php');
 				}
 			
 			//if making slide show then end loop here
@@ -165,12 +166,17 @@
 		//if making slide show then end it
 				if($makingslideshow){
 				echo '</ul></div>';
-				echo "<script type='text/javascript'>
+				/*echo "<script type='text/javascript'>
 						function wprs_defer(method) {
 							if (window.jQuery) {
-								method();
+								if(jQuery.fn.wprs_unslider){
+									method();
+								} else {
+									setTimeout(function() { wprs_defer(method) }, 500);
+									console.log('waiting for wppro_rev_slider js...');									
+								}
 							} else {
-								setTimeout(function() { wprs_defer(method) }, 50);
+								setTimeout(function() { wprs_defer(method) }, 100);
 							}
 						}
 						wprs_defer(function () {
@@ -187,7 +193,7 @@
 								);
 								
 								setTimeout(function(){ 
-									//height of active slide
+								//height of active slide
 								var firstheight = $('.wprs_unslider-active').height();
 								$('.wprev-slider-widget').css( 'height', firstheight );
 								}, 500);
@@ -195,6 +201,7 @@
 							});
 						});
 						</script>";
+						*/
 		}
 	 
 	}

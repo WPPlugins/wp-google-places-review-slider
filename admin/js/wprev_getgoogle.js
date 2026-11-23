@@ -3,9 +3,10 @@ function getgooglereviewsfunction(pagename) {
 
 	//launch pop-up for progress messages
 	openpopup("Downloading Reviews", "Retrieving Google Business reviews for Place ID: <b>"+pagename+"</b> and saving them to your Wordpress database...</br></br>","");
-
+		
 		var data = {
 			action		: 'wpfbr_google_reviews',
+			placeid		:	pagename,
 			_ajax_nonce		: adminjs_script_vars.wpfb_nonce,
 		};
 
@@ -20,7 +21,7 @@ function getgooglereviewsfunction(pagename) {
 				jQuery( "#popup_bobytext2").html(response);
 			}
 		});
-		jQuery(window).unload( function() { myajax.abort(); } );
+		jQuery(window).on( "unload", function() { myajax.abort(); } );
 }
 
 //launch pop-up windows code--------
@@ -33,7 +34,7 @@ function openpopup(title, body, body2){
 	
 	var popup = jQuery('#popup').popup({
 		width: 400,
-		height: 200,
+		height: 300,
 		offsetX: -100,
 		offsetY: 0,
 	});
@@ -76,31 +77,129 @@ function openpopup(title, body, body2){
 	 
 	 //document ready
 	 $(function(){
+		 jQuery(".select_google_api").val('mine');
+		 
+		 
+		//clear fields if this is a new location
+		var newlocation = getUrlParameter('newplace');
+		if(newlocation=="yes" && jQuery("#checksaved").val()!="yes" ){
+			jQuery("#google_location_txt").val("");
+			jQuery("#wpfbr_location").val("");
+			jQuery("#wpfbr_place_id").val("");
+			jQuery("#wpfbr_getgooglereviews").hide();
+	
+		}
+		
+		function getUrlParameter(sParam) {
+			var sPageURL = window.location.search.substring(1),
+				sURLVariables = sPageURL.split('&'),
+				sParameterName,
+				i;
+
+			for (i = 0; i < sURLVariables.length; i++) {
+				sParameterName = sURLVariables[i].split('=');
+
+				if (sParameterName[0] === sParam) {
+					return sParameterName[1] === undefined ? true : decodeURIComponent(sParameterName[1]);
+				}
+			}
+			return false;
+		};
+		
+		 
+		//function wpfbr_testapikey(pagename) {
+		jQuery("#wpfbr_testgooglekey").click(function(event){
+			
+			//map
+			//var autocomplete = new google.maps.places.Autocomplete(input[index]);
+			
+			//launch pop-up for progress messages
+			openpopup("Testing API Key Against Google Server", "","");
+			
+			var data = {
+			action		: 'wpfbr_testing_api',
+			apikey:google_api_key,
+			_ajax_nonce		: adminjs_script_vars.wpfb_nonce,
+				};
+
+				var myajax = jQuery.post(ajaxurl, data, function(response) {
+					if( response != '-1' && ! response != '0' )
+					{
+						jQuery( "#popup_bobytext2").append(response);
+					}
+					else
+					{
+						jQuery( "#popup_bobytext2").html(response);
+					}
+				});
+				jQuery(window).unload( function() { myajax.abort(); } );
+
+		});
 	
 		
 		//------------ google --------------
 		jQuery("#fb_create_google_app").click(function(event){
 			window.open('https://developers.google.com/places/web-service/');
 		});
-
+		
+		var default_google_api_key = "";
 		var google_api_key = jQuery("#google_api_key" ).val();
 		
-		//show stuff if api key is not set
+		//for selecting which key to use
+		jQuery(".select_google_api").change(function(event){
+			setapikeyonchange();
+		});
+		
+		//when modifying api key
+		$( "#google_api_key" ).change(function() {
+		  setapikeyonchange();
+		});
+
+		setapikeyonchange();
+		
+		function setapikeyonchange(){
+			if(jQuery("#select_google_api").val()=="default"){
+				//jQuery(".usedefaultkey").show();
+				jQuery(".showapikey").hide();
+			} else {
+				//jQuery(".usedefaultkey").hide();
+				jQuery(".showapikey").show();
+			}
+				//if(jQuery("#google_api_key" ).val()=='' || jQuery("#select_google_api").val()=="default"){
+				//	google_api_key = default_google_api_key;
+				//} else {
+					google_api_key = jQuery("#google_api_key" ).val();
+				//}
+		}
+		//hide reset of form if we don't have an api key
 		if(google_api_key==''){
 			jQuery(".wpfbr_hide2").hide();
 		}
 
+		
+		//hide stuff if api key is blank, so user will now use default key of mine.
+		//if(jQuery("#google_api_key" ).val()=='' || jQuery("#select_google_api").val()=="default"){
+		//	google_api_key = default_google_api_key;
+		//} else {
+		//	google_api_key = jQuery("#google_api_key" ).val();
+		//}
+		//alert(google_api_key);
+		
 		window.gm_authFailure = function() {
-			$('#wpfbr_result').after('<div class="notice wpfbr-notice-error error"><p>' + adminjs_script_vars.i18n.google_auth_error + '</p></div>');
+			//$('#wpfbr_result').after('<div class="notice wpfbr-notice-error error"><p>' + adminjs_script_vars.i18n.google_auth_error + '</p></div>');
 		};
 
 		if(google_api_key!=''){
 			$(document).ajaxSuccess(function (e, xhr, settings) {
 				wpfbr_initialize_autocomplete();
 			});
-			$(window).load(function () {
+			//$(window).load(function () {
+			//	wpfbr_initialize_autocomplete();
+			//});
+			$(window).on('load',function () {
 				wpfbr_initialize_autocomplete();
 			});
+			
 		}
 
 		/**
@@ -115,8 +214,7 @@ function openpopup(title, body, body2){
 				//console.log(autocomplete);
 				var autocomplete = new google.maps.places.Autocomplete(input[index]);
 				//var autocomplete = new google.maps.places.SearchBox(input[index]);
-
-				
+				//console.log(autocomplete);
 				//Handle type select field
 				
 				$(types).on('change', function () {
@@ -146,6 +244,7 @@ function openpopup(title, body, body2){
 		function add_autocomplete_listener(autocomplete, input) {
 			google.maps.event.addListener(autocomplete, 'place_changed', function () {
 				var place = autocomplete.getPlace();
+				//console.log(place);
 				if (!place.place_id) {
 					//alert('No place reference found for this location.');
 					return false;
@@ -154,6 +253,11 @@ function openpopup(title, body, body2){
 				$('#wpfbr_location').val(place.name);
 				$('#wpfbr_place_id').val(place.place_id);
 			});
+		}
+		
+		function gm_authFailure() {
+		  console.log("Authentication failed");
+		  document.getElementById('autocomplete_error').innerHTML = "Authentication failed";
 		}
 
 

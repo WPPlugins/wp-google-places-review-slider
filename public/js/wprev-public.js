@@ -31,6 +31,70 @@
 	//document ready
 	$(function(){
 	 
+	 		$( ".wprs_rd_more" ).click(function() {
+				$(this ).hide();
+				$(this ).next("span").show();
+				
+				//change height of wprev-slider-widget
+				$(this ).closest( ".wprev-slider-widget" ).css( "height", "auto" );
+				
+				//change height of wprev-slider
+				$(this ).closest( ".wprev-slider" ).css( "height", "auto" );
+			
+			});
+			
+			//check to see if we need to create slider;
+			$( ".wprev-slider" ).each(function( index ) {
+				createaslider(this,'shortcode');
+			});
+			$( ".wprev-slider-widget" ).each(function( index ) {
+				createaslider(this,'widget');
+			});
+			function createaslider(thissliderdiv,type){
+				
+				var showarrows = true;
+				if(type=='widget'){
+					showarrows = false;
+				}
+				//unhide other rows.
+				$( thissliderdiv ).find('li').show();
+				$( thissliderdiv ).wprs_unslider(
+						{
+						autoplay:false,
+						infinite:false,
+						delay: '5000',
+						speed: '750',
+						animation: 'horizontal',
+						arrows: showarrows,
+						animateHeight: true,
+						activeClass: 'wprs_unslider-active',
+						}
+					);
+				
+				setTimeout(function(){ 
+					//height of active slide
+					var firstheight = $(thissliderdiv).find('.wprs_unslider-active').height();
+					$(thissliderdiv).css( 'height', firstheight );
+				}, 500);
+								
+			};
+			
+			
+		//simple tooltip for added elements and mobile devices
+		$(".wprevpro_t1_outer_div").on('mouseenter touchstart', '.wprevtooltip', function(e) {
+			var titleText = $(this).attr('data-wprevtooltip');
+			$(this).data('tiptext', titleText).removeAttr('data-wprevtooltip');
+			$('<p class="wprevpro_tooltip"></p>').text(titleText).appendTo('body').css('top', (e.pageY - 15) + 'px').css('left', (e.pageX + 10) + 'px').fadeIn('slow');
+		});
+		$(".wprevpro_t1_outer_div").on('mouseleave touchend', '.wprevtooltip', function(e) {
+			$(this).attr('data-wprevtooltip', $(this).data('tiptext'));
+			$('.wprevpro_tooltip').remove();
+		});
+		$(".wprevpro_t1_outer_div").on('mousemove', '.wprevtooltip', function(e) {
+			$('.wprevpro_tooltip').css('top', (e.pageY - 15) + 'px').css('left', (e.pageX + 10) + 'px');
+		});
+			
+
 
 		
 	});

@@ -87,6 +87,12 @@ class wprev_Widget_google extends WP_Widget {
 function wprev_register_widget_google() { 
   register_widget( 'wprev_Widget_google' );
 }
+global $wpdb;
+//register a widget if there is a review template or badge that is type widget.
+$table_name = $wpdb->prefix . 'wpfb_post_templates';
+$templatewidgetrowcount = $wpdb->get_var("SELECT COUNT(*) FROM $table_name WHERE template_type='widget'");
+if($templatewidgetrowcount>0){
 add_action( 'widgets_init', 'wprev_register_widget_google' );
+}
 
 ?>

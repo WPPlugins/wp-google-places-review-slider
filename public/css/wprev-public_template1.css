@@ -47,7 +47,7 @@
     font: normal normal normal normal 13px / 20.8px "Helvetica Neue", Helvetica, Arial, sans-serif;
     margin: 0px 0px 25px;
     outline: rgb(255, 255, 255) none 0px;
-    padding: 20px 20px 20px 48px;
+    padding: 20px 25px 20px 48px;
 }/*.wprevpro_t1_DIV_2*/
 
 .wprevpro_t1_DIV_2:after {
@@ -161,4 +161,15 @@ img.wprevpro_t1_yelp_logo {
     right: 10px;
     bottom: 2px;
 }
+img.wprevpro_t1_site_logo {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    height: 32px;
+    width: unset;
+    margin-bottom: unset!important;
+}
 /*------end template style 1 --------*/
+
+/* Style 1: the site logo is 26px tall, the same as the Card style (Style 6). */
+img.wprevpro_t1_site_logo,img.wprevpro_t1_fb_logo{height:26px;width:auto}

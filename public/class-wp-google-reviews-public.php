@@ -30,7 +30,7 @@ class WP_Google_Reviews_Public {
 	 * @var      string    $plugintoken    The ID of this plugin.
 	 */
 	private $plugintoken;
-
+	private $_token;
 	/**
 	 * The version of this plugin.
 	 *
@@ -51,8 +51,7 @@ class WP_Google_Reviews_Public {
 
 		$this->_token = $plugintoken;
 		$this->version = $version;
-		
-		
+		//$this->version = time();
 	}
 
 	/**
@@ -73,6 +72,7 @@ class WP_Google_Reviews_Public {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
+		/*
 		wp_register_style( 'wp-review-slider-pro-public_template1', plugin_dir_url( __FILE__ ) . 'css/wprev-public_template1.css', array(), $this->version, 'all' );
 		wp_enqueue_style( 'wp-review-slider-pro-public_template1' );
 
@@ -86,6 +86,11 @@ class WP_Google_Reviews_Public {
 		wp_enqueue_style( 'wprev_w3' );
 		wp_enqueue_style( 'unslider' );
 		wp_enqueue_style( 'unslider-dots' );
+		*/
+		//combining all stylesheets
+		
+		wp_register_style( 'wp-review-slider-pro-public_combine', plugin_dir_url( __FILE__ ) . 'css/wprev-public_combine.css', array(), $this->version, 'all' );
+		wp_enqueue_style( 'wp-review-slider-pro-public_combine' );
 
 	}
 
@@ -107,9 +112,23 @@ class WP_Google_Reviews_Public {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
+		 
+		// wp_enqueue_script( $this->_token."_unslider-min", plugin_dir_url( __FILE__ ) . 'js/wprs-unslider-swipe.js', array( 'jquery' ), $this->version, false );
 
-		wp_enqueue_script( $this->_token."_plublic", plugin_dir_url( __FILE__ ) . 'js/wprev-public.js', array( 'jquery' ), $this->version, false );
-		wp_enqueue_script( $this->_token."_unslider-min", plugin_dir_url( __FILE__ ) . 'js/wprs-unslider-min.js', array( 'jquery' ), $this->version, false );
+		//wp_enqueue_script( $this->_token."_plublic", plugin_dir_url( __FILE__ ) . 'js/wprev-public.js', array( 'jquery' ), $this->version, false );
+
+		
+		//combine the js files
+		//==============will need to recreate this================
+		wp_enqueue_script( $this->_token."_plublic_comb", plugin_dir_url( __FILE__ ) . 'js/wprev-public-com-min.js', array( 'jquery' ), $this->version, true );
+		
+		wp_localize_script($this->_token."_plublic_comb", 'wprevpublicjs_script_vars', 
+						array(
+						'wpfb_nonce'=> wp_create_nonce('randomnoncestring'),
+						'wpfb_ajaxurl' => admin_url( 'admin-ajax.php' ),
+						'wprevpluginsurl' => WPREV_GOOGLE_PLUGIN_URL
+						)
+					);
 
 	}
 	
@@ -128,9 +147,13 @@ class WP_Google_Reviews_Public {
 				'tid' => '0',
 				'bar' => 'something',
 			), $atts );		//$a['tid'] to get id
+
+				require_once plugin_dir_path( __FILE__ ) . 'partials/wprev-badge-compat.php';
+				$own_display = plugin_dir_path( __FILE__ ) . 'partials/wp-google-reviews-public-display.php';
+				$display_file = wprev_free_resolve_template_display_file( $a['tid'], $own_display, 'google' );
 	
 				ob_start();
-				include plugin_dir_path( __FILE__ ) . '/partials/wp-google-reviews-public-display.php';
+				include $display_file;
 				return ob_get_clean();
 	}
 }

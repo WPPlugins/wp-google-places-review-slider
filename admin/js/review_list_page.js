@@ -35,21 +35,60 @@
 		//help button clicked
 		$( "#wpfbr_helpicon" ).click(function() {
 		  openpopup("Tips", '<p>- If you\'re using the pro version you can hide certain reviews by clicking the <i class="dashicons dashicons-visibility text_green" aria-hidden="true"></i> in the table below. There are also ways to hide certain types of reviews under the Templates page.</p>	\
-		  <p><b>- Remove All Reviews:</b> Allows you to delete all reviews in your Wordpress database and start over. It Does NOT affect your reviews on Facebook.</p> \
+		  <p><b>- Remove All Reviews:</b> Allows you to delete all reviews in your Wordpress database and start over. It Does NOT affect your reviews on Google.</p> \
 		  <p><b>- Manually Add Review:</b> Allows you to manaully insert a review in to your Wordpress database.</p> \
 		  <p><b>- Download a CSV File:</b> Save a CSV file to your computer containing all the reviews in this table.</p> \
 		  ', "");
 		});
 		
+		$( "#wprevpro_addnewreview_cancel" ).click(function() {
+		  jQuery("#wprevpro_new_review").hide("slow");
+		  //reload page without taction and tid
+		  //setTimeout(function(){ 
+			//window.location.href = "?page=wp_pro-reviews"; 
+		  //}, 500);
+		  
+		});
+		
 		//remove all button
 		$( "#wpfbr_removeallbtn" ).click(function() {
-		  openpopup("Are you sure?", '<p>This will delete all reviews in your Wordpress database including the ones you manually entered. It Does NOT affect your reviews on Facebook.</p>', '<a class="button dashicons-before dashicons-no" href="?page=wp_google-reviews&opt=delall">Remove</a>');
+			var sec = $(this).attr('data-sec');
+			
+			var btnhtml2 = ''
+			var pagearray = JSON.parse(adminjs_script_vars.pagenamearray);
+			for(var i=0; i<pagearray.length; i++){
+				var tempopt = encodeURIComponent(pagearray[i]);
+				btnhtml2 = btnhtml2 + '<a class="button rmrevbtn dashicons-before dashicons-no" href="?page=wp_google-reviews&opt_type=page&opt='+tempopt+'&_wpnonce='+sec+'">'+pagearray[i]+'</a>';
+			}
+			
+			
+		  openpopup("Are you sure?", '<p>This will delete all reviews in your Wordpress database including the ones you manually entered. It Does NOT affect your reviews on Google.</p>', '<a class="button dashicons-before dashicons-no" href="?page=wp_google-reviews&opt=delall&_wpnonce='+sec+'">Remove All</a><p>Remove by page:</p>'+btnhtml2);
 		});	
 
 		//upgrade to pro
 		$( ".wpfbr_upgrade_needed" ).click(function() {
 		  openpopup("Upgrade Needed", '<p>Please upgrade to the Pro Version of this Plugin to access this feature.</p>', '<a class="button dashicons-before  dashicons-cart" href="?page=wp_google-get_pro">Upgrade Here</a>');
 		});		
+		
+		//upload avatar button----------------------------------
+		$('#upload_avatar_button').click(function() {
+			tb_show('Upload Reviewer Avatar', 'media-upload.php?referer=wp_pro-reviews&type=image&TB_iframe=true&post_id=0', false);
+			return false;
+		});
+		window.send_to_editor = function(html) {
+			var image_url = jQuery("<div>" + html + "</div>").find('img').attr('src');
+			//var image_url = $('img',html).attr('src');
+			$('#wprevpro_nr_avatar_url').val(image_url);
+			$("#avatar_preview").attr("src",image_url);
+			tb_remove();
+		}
+		//for adding default avater url to input rlimg
+		$( ".rlimg" ).click(function() {
+			var tempsrc = $(this).attr('src');
+			$("#wprevpro_nr_avatar_url").val(tempsrc);
+			$("#wprevpro_nr_avatar_url").select();
+			$("#avatar_preview").attr("src",tempsrc);
+		});
 
 		//launch pop-up windows code--------
 		function openpopup(title, body, body2){
@@ -72,6 +111,9 @@
 
 		}
 		//--------------------------------
+
+		
+		
 		
 	});
 

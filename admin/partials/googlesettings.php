@@ -28,20 +28,25 @@
     // show error/update messages
     settings_errors('wpfbr_messages');
 ?>
-    
-<div class="wrap" id="wp_fb-settings">
-	<h1><img src="<?php echo plugin_dir_url( __FILE__ ) . 'logo.png'; ?>"></h1>
 
+<div class="">
+<h1></h1>
+<div class="wrap" id="wp_rev_maindiv">
+<img class="wprev_headerimg" src="<?php echo plugin_dir_url( __FILE__ ) . 'logo.png'; ?>">
 <?php 
 include("tabmenu.php");
 ?>	
+
 	
-	<p><?php _e('The first thing you need to do is create a Google application that this plugin will communicate with to read your Google Places reviews. Don\'t worry it isn\'t hard. First, check out the instructions using the link below. Next, once you have your Google API Key paste it in the box below and click the "Save Settings" button. (Pro version allows you to retrieve reviews of up to 15 places.)', 'wp-google-reviews'); ?> </p>
-	<div id="createbtns">
-		<button id="fb_create_google_app" type="button" class="button button-secondary"><?php _e('Create Google App Here', 'wp-google-reviews'); ?></button>&nbsp;&nbsp;
-		<a href="http://ljapps.com/google-places-api-key/" target="_blank" id="fb_create_google_app_help" type="button" class=""><?php _e('Instructions', 'wp-google-reviews'); ?></a>
+	<div id='placeid_div'>
+	<div><br>
+	<b>Important Notes:</b><br>
+	- Google recently changed their Places API and now your business <b>must have a physical address</b> for this plugin to work. <b>The pro version will still work for all locations, even if you have a service area business.</b><br>
+	- Google only allows a max 5 reviews to be downloaded. Use the "Auto Fetch Reviews" setting to slowly build up your database.<br>
+	- The Pro version allows you to grab all your reviews not just your 5 Most Helpful using our new Review Funnel feature! You can also retrieve reviews for multiple places.<br>
+	- If you run in to any trouble please feel free to contact me using the plugin forum <a href="https://wordpress.org/support/plugin/wp-google-places-review-slider/" target="_blank">here</a> or the contact form on the bottom of this <a href="https://ljapps.com/wp-review-slider-pro/" target="_blank">page</a>.
+	
 	</div>
-	</br>	
 	<form action="options.php" method="post">
 		<?php
 		// get the value of the setting we've registered with register_setting()
@@ -60,18 +65,19 @@ include("tabmenu.php");
 		<input name="submit" id="submit" class="button button-primary" value="Save Settings" type="submit">&nbsp;&nbsp;
 
 		<?php
-		if( ! empty( $options['google_location_set']['place_id'] ) && ! empty( $options['google_api_key'] )) {
+		if( ! empty( $options['google_location_set']['place_id'] )) {
 		?>
 		<button onclick='getgooglereviewsfunction("<?php echo esc_attr( $options['google_location_set']['place_id'] ); ?>")' id="wpfbr_getgooglereviews" type="button" class="btn_green">Retrieve Reviews</button><br/>
 		<?php _e('Google only allows a max 5 reviews to be downloaded. Use the "Auto Fetch Reviews" above to slowly build up your database.', 'wp-google-reviews'); ?>
-		<?php } else if( empty( $options['google_api_key'] )) { ?>
-		
-		
+		<br>
+		<br>
+		- Pro version allows you to grab <b>all your reviews</b> not just your 5 Most Helpful using our new Review Funnel feature! You can also retrieve reviews for multiple places.
 		<?php } else {?>
 		<button onclick='alert("Please enter the Location above and click Save Settings.");' title="Please enter the Location above and click Save Settings." id="wpfbr_getgooglereviews" type="button" class="button button-secondary btn_off">Retrieve Reviews</button><span><i> Please enter the Location above and click Save Settings.</i></span>
 		<?php } ?>
 	</p>
 	</form>
+	</div>
 
 	<div id="popup" class="popup-wrapper wpfbr_hide">
 	  <div class="popup-content">
@@ -85,4 +91,5 @@ include("tabmenu.php");
 		</div>
 	  </div>
 	</div>
+</div>
 </div>
